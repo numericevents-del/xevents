@@ -26,7 +26,9 @@ const TENANT_BRANDS: Record<string, Company> = {
 };
 
 export default function App() {
-  const pathSlug = window.location.pathname.split('/').filter(Boolean)[0] || 'acme-events';
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  const rawSlug = segments[0] === 'client' ? segments[1] : segments[0];
+  const pathSlug = rawSlug || 'acme-events';
   const [selectedSlug, setSelectedSlug] = useState(
     TENANT_BRANDS[pathSlug] ? pathSlug : 'acme-events'
   );

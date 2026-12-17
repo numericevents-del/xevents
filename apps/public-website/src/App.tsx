@@ -11,6 +11,11 @@ const CATEGORIES = [
   'Ushers & Guest Relations',
 ];
 
+const isLocalDev = typeof window !== 'undefined' && window.location.hostname === 'localhost' && window.location.port === '5173';
+const WORKER_URL = import.meta.env.VITE_WORKER_URL || (isLocalDev ? 'http://localhost:5174' : '/worker');
+const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || (isLocalDev ? 'http://localhost:5175' : '/admin');
+const CLIENT_URL = import.meta.env.VITE_CLIENT_URL || (isLocalDev ? 'http://localhost:5176' : '/client');
+
 export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
@@ -31,13 +36,13 @@ export default function App() {
           </nav>
           <div className="flex items-center gap-3">
             <a
-              href="http://localhost:5174"
+              href={WORKER_URL}
               className="text-sm font-semibold text-[#111827] hover:text-[#FF8A00] px-3 py-2"
             >
               Worker Login
             </a>
             <a
-              href="http://localhost:5176"
+              href={CLIENT_URL}
               className="text-sm font-semibold bg-[#111827] text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition"
             >
               Client Portal
@@ -60,13 +65,13 @@ export default function App() {
           </p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="http://localhost:5176"
+              href={CLIENT_URL}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FF8A00] text-[#111827] font-bold px-7 py-3.5 rounded-xl hover:bg-orange-400 transition"
             >
               Find Event Workforce <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="http://localhost:5174"
+              href={WORKER_URL}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-white/20 transition"
             >
               Join as a Freelancer
@@ -127,7 +132,7 @@ export default function App() {
           <div className="flex gap-6">
             <a href="#terms" className="hover:text-white">Terms of Service</a>
             <a href="#privacy" className="hover:text-white">Privacy Policy</a>
-            <a href="http://localhost:5175" className="hover:text-white">Admin</a>
+            <a href={ADMIN_URL} className="hover:text-white">Admin</a>
           </div>
         </div>
       </footer>

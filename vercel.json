@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/worker",
+      "destination": "/worker/index.html"
+    },
+    {
+      "source": "/worker/((?!assets/|.*\\..*).*)",
+      "destination": "/worker/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/admin/((?!assets/|.*\\..*).*)",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/client",
+      "destination": "/client/index.html"
+    },
+    {
+      "source": "/client/((?!assets/|.*\\..*).*)",
+      "destination": "/client/index.html"
+    },
+    {
+      "source": "/((?!worker/|admin/|client/|assets/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
